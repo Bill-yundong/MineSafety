@@ -191,33 +191,34 @@ function updateSensorMarkers() {
       iconAnchor: [12, 12]
     })
     
+    const popupContent = `
+      <div class="sensor-popup">
+        <h4>${sensor.id} - ${sensor.type}</h4>
+        <div class="data-row">
+          <span class="label">当前值:</span>
+          <span class="value" style="color: ${statusColors[sensor.status]}">${sensor.value.toFixed(2)} ${sensor.unit}</span>
+        </div>
+        <div class="data-row">
+          <span class="label">阈值:</span>
+          <span class="value">${sensor.threshold} ${sensor.unit}</span>
+        </div>
+        <div class="data-row">
+          <span class="label">位置:</span>
+          <span class="value">${sensor.tunnel}</span>
+        </div>
+        <div class="data-row">
+          <span class="label">状态:</span>
+          <span class="value" style="color: ${statusColors[sensor.status]}">${sensor.status === 'normal' ? '正常' : sensor.status === 'warning' ? '预警' : '危险'}</span>
+        </div>
+      </div>
+    `
+    
     if (sensorMarkers[sensor.id]) {
       sensorMarkers[sensor.id].setLatLng(pos)
       sensorMarkers[sensor.id].setIcon(icon)
+      sensorMarkers[sensor.id].setPopupContent(popupContent)
     } else {
       const marker = L.marker(pos, { icon })
-      
-      const popupContent = `
-        <div class="sensor-popup">
-          <h4>${sensor.id} - ${sensor.type}</h4>
-          <div class="data-row">
-            <span class="label">当前值:</span>
-            <span class="value" style="color: ${statusColors[sensor.status]}">${sensor.value.toFixed(2)} ${sensor.unit}</span>
-          </div>
-          <div class="data-row">
-            <span class="label">阈值:</span>
-            <span class="value">${sensor.threshold} ${sensor.unit}</span>
-          </div>
-          <div class="data-row">
-            <span class="label">位置:</span>
-            <span class="value">${sensor.tunnel}</span>
-          </div>
-          <div class="data-row">
-            <span class="label">状态:</span>
-            <span class="value" style="color: ${statusColors[sensor.status]}">${sensor.status === 'normal' ? '正常' : sensor.status === 'warning' ? '预警' : '危险'}</span>
-          </div>
-        </div>
-      `
       
       marker.bindPopup(popupContent, {
         className: 'sensor-popup-wrapper'

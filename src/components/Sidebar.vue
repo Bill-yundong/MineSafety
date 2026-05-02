@@ -65,13 +65,13 @@ function formatTime(timestamp) {
   <aside class="sidebar">
     <div class="sidebar-section">
       <div class="sidebar-title">
-        <span>👥</span>
-        人员状态
+        <span>�</span>
+        传感器状态
       </div>
-      <div class="person-summary">
-        <div class="person-stat normal">正常: {{ props.sensors.filter(s => s.status === 'normal').length }}</div>
-        <div class="person-stat warning">预警: {{ props.sensors.filter(s => s.status === 'warning').length }}</div>
-        <div class="person-stat danger">危险: {{ props.sensors.filter(s => s.status === 'danger').length }}</div>
+      <div class="sensor-summary">
+        <div class="sensor-stat normal">正常: {{ props.sensors.filter(s => s.status === 'normal').length }}</div>
+        <div class="sensor-stat warning">预警: {{ props.sensors.filter(s => s.status === 'warning').length }}</div>
+        <div class="sensor-stat danger">危险: {{ props.sensors.filter(s => s.status === 'danger').length }}</div>
       </div>
     </div>
 
@@ -212,12 +212,12 @@ function formatTime(timestamp) {
   gap: 8px;
 }
 
-.person-summary {
+.sensor-summary {
   display: flex;
   gap: 8px;
 }
 
-.person-stat {
+.sensor-stat {
   flex: 1;
   padding: 8px;
   text-align: center;
@@ -226,17 +226,17 @@ function formatTime(timestamp) {
   font-weight: 500;
 }
 
-.person-stat.normal {
+.sensor-stat.normal {
   background: rgba(82, 196, 26, 0.2);
   color: #52c41a;
 }
 
-.person-stat.warning {
+.sensor-stat.warning {
   background: rgba(250, 173, 20, 0.2);
   color: #faad14;
 }
 
-.person-stat.danger {
+.sensor-stat.danger {
   background: rgba(255, 77, 79, 0.2);
   color: #ff4d4f;
 }
